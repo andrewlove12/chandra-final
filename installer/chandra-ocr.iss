@@ -18,7 +18,7 @@
 ; The uninstaller removes the folder including the private Python and the models.
 
 #define AppName "Chandra Notebook OCR"
-#define AppVersion "1.0.2"
+#define AppVersion "1.0.3"
 #define AppPublisher "andrewlove12"
 #define AppURL "https://github.com/andrewlove12/chandra-final"
 

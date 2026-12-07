@@ -2,6 +2,8 @@
 
 Reads scanned, handwritten lab-notebook PDFs on your own PC and saves a copy of each with the transcription overlaid in red. Everything runs offline; the notebooks never leave the computer.
 
+Overviews: [executive summary](docs/EXECUTIVE_SUMMARY.md) and [project details](docs/PROJECT_DETAILS.md) (architecture, privacy design, test results, third-party licenses).
+
 ## Installing and using it
 
 1. Run `ChandraNotebookOCR-Setup-<version>.exe` (built as described at the end of this section). It runs as administrator (Windows asks for permission once) and installs into `C:\Program Files\Chandra Notebook OCR` by default.
@@ -38,6 +40,8 @@ Everything except the VC++ runtimes goes into the install folder:
 Only public packages and model files are downloaded. No notebook data is involved. After setup the app works with no internet: the OCR engine loads the models from the install folder only, turns on Hugging Face offline mode and blocks all outbound network connections while it runs. Notebook contents can't leave the machine.
 
 To change the graphics card choice later, run the installer again and pick a different answer.
+
+**Updating to a new version:** run the new installer over the existing install and keep the same graphics card answer. It replaces the program files and only downloads something if the new version needs a different Python, PyTorch or package list (the release notes say so when that happens). Picking a different graphics card answer rebuilds the Python environment (about 5 GB). The models are kept.
 
 ## Command line (advanced)
 
@@ -84,7 +88,7 @@ Text is placed where the model found it on the page, as large as fits, but never
 
 ### Which GPU is used
 
-`.venv\Scripts\python.exe gpu_select.py` (in the install folder) lists the GPUs PyTorch can see and which ones the program will use. Integrated graphics and GPUs that PyTorch's build doesn't support are hidden automatically; on AMD, leaving the integrated GPU visible makes every GPU fail.
+`.venv\Scripts\python.exe gpu_select.py` (in the install folder) shows the PyTorch build, the GPU architectures it supports, and each GPU PyTorch can see, with the reason if one can't be used. The same lines are at the top of every run log. Integrated graphics and GPUs that PyTorch's build doesn't support are hidden automatically: NVIDIA cards are checked by running a tiny calculation on them; AMD cards by their architecture (on AMD, leaving the integrated GPU visible makes every GPU fail).
 
 ### GPU memory
 

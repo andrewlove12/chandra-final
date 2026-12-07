@@ -382,8 +382,14 @@ GIB = 1024 ** 3
 
 def pick_gpu(torch):
     """Index of the usable discrete GPU with the most memory, or None."""
-    from gpu_select import is_usable
-    usable = [i for i in range(torch.cuda.device_count()) if is_usable(torch, torch.cuda.get_device_properties(i))]
+    from gpu_select import check_device
+    usable = []
+    for i in range(torch.cuda.device_count()):
+        ok, reason = check_device(torch, i, torch.cuda.get_device_properties(i))
+        if ok:
+            usable.append(i)
+        else:
+            print(f"GPU {i} ({torch.cuda.get_device_name(i)}) can't be used: {reason}")
     if not usable:
         return None
     return max(usable, key=lambda i: torch.cuda.get_device_properties(i).total_memory)
